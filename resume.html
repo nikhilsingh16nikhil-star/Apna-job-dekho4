@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Resume Builder | Apna Job Dekho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+      <meta name="theme-color" content="#FEF6FB" />
+    <link rel="stylesheet" href="mobile.css" />
+    <link rel="stylesheet" href="resume.css" />
+    <script src="auth-guard.js"></script>
+      <link rel="stylesheet" href="enhance.css" />
+  </head>
+  <body class="resume-page">
+    <header class="site-header no-print">
+      <div class="container d-flex align-items-center justify-content-between gap-3">
+        <a href="index.html" class="brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+        <nav class="main-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="jobs.html">Explore Jobs</a>
+          <a href="companies.html">Companies</a>
+          <a href="resume.html">Resume Builder</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+        <div class="header-actions d-flex align-items-center gap-2">
+          <a href="user/login.html" class="btn btn-outline-primary btn-sm">Login</a>
+          <a href="user/register.html" class="btn btn-primary btn-sm">Register</a>
+          <button type="button" class="btn btn-link d-lg-none mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner no-print">
+        <div class="container">
+          <span class="eyebrow">Career toolkit</span>
+          <h1>Build an ATS-ready resume that stands out</h1>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="rb-tabs no-print" role="tablist" aria-label="Resume builder view">
+            <button type="button" class="active" data-view="edit" role="tab" aria-selected="true">Edit details</button>
+            <button type="button" data-view="preview" role="tab" aria-selected="false">Preview resume</button>
+          </div>
+
+          <div class="rb-layout" id="rb-layout" data-view="edit">
+            <form id="resume-form" class="rb-form filter-card no-print" autocomplete="off" novalidate>
+              <h3 class="rb-step">1 Personal details</h3>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="fullName">Full name</label>
+                  <input id="fullName" data-field="fullName" class="form-control" placeholder="Rahul Sharma" maxlength="80" autocomplete="name" />
+                </div>
+                <div class="field-group">
+                  <label for="role">Target job title</label>
+                  <input id="role" data-field="role" class="form-control" placeholder="Frontend Developer" maxlength="80" />
+                </div>
+                <div class="field-group">
+                  <label for="email">Email</label>
+                  <input id="email" data-field="email" type="email" class="form-control" placeholder="you@example.com" maxlength="80" autocomplete="email" />
+                </div>
+                <div class="field-group">
+                  <label for="phone">Phone</label>
+                  <input id="phone" data-field="phone" type="tel" class="form-control" placeholder="+91 92298 32623" maxlength="30" autocomplete="tel" />
+                </div>
+                <div class="field-group">
+                  <label for="location">City</label>
+                  <input id="location" data-field="location" class="form-control" placeholder="Patna, Bihar" maxlength="60" />
+                </div>
+                <div class="field-group">
+                  <label for="link">LinkedIn / GitHub / Portfolio</label>
+                  <input id="link" data-field="link" class="form-control" placeholder="linkedin.com/in/yourname" maxlength="120" />
+                </div>
+                <div class="field-group full">
+                  <label for="level">Your experience level</label>
+                  <select id="level" data-field="level" class="form-select">
+                    <option value="fresher">Fresher (0 years)</option>
+                    <option value="1-3">1 to 3 years</option>
+                    <option value="3+">3+ years</option>
+                  </select>
+                  <div class="field-hint">Used to order your resume sections and to match jobs</div>
+                </div>
+              </div>
+
+              <h3 class="rb-step">2 Summary and skills</h3>
+              <div class="form-grid">
+                <div class="field-group full">
+                  <label for="summary">Professional summary</label>
+                  <textarea id="summary" data-field="summary" class="form-control textarea" placeholder="Final-year B.Tech student with hands-on experience in React and Python. Looking for a fresher developer role where I can build fast, useful products" maxlength="600"></textarea>
+                  <div class="field-hint">2 to 3 lines Mention your role, your strongest skills and what you want</div>
+                </div>
+                <div class="field-group full">
+                  <label for="skills">Skills</label>
+                  <textarea id="skills" data-field="skills" class="form-control textarea" placeholder="JavaScript, React, HTML, CSS, Python, SQL, Git, Communication" maxlength="600"></textarea>
+                  <div class="field-hint">Separate with commas These skills are matched with jobs below</div>
+                </div>
+              </div>
+
+              <h3 class="rb-step">3 Education</h3>
+              <div id="edu-list"></div>
+              <button type="button" class="btn btn-outline-primary btn-sm mb-4" data-action="add" data-list="education">+ Add education</button>
+
+              <h3 class="rb-step">4 Projects</h3>
+              <div id="project-list"></div>
+              <button type="button" class="btn btn-outline-primary btn-sm mb-4" data-action="add" data-list="projects">+ Add project</button>
+
+              <h3 class="rb-step">5 Work experience / internships</h3>
+              <div id="exp-list"></div>
+              <button type="button" class="btn btn-outline-primary btn-sm mb-4" data-action="add" data-list="experience">+ Add experience</button>
+
+              <h3 class="rb-step">6 Extras</h3>
+              <div class="form-grid">
+                <div class="field-group full">
+                  <label for="certifications">Certifications and achievements</label>
+                  <textarea id="certifications" data-field="certifications" class="form-control textarea" placeholder="One per line, e.g. Python for Everybody - Coursera" maxlength="800"></textarea>
+                </div>
+                <div class="field-group full">
+                  <label for="languages">Languages</label>
+                  <input id="languages" data-field="languages" class="form-control" placeholder="Hindi, English" maxlength="100" />
+                </div>
+              </div>
+            </form>
+
+            <div class="rb-preview">
+              <div class="rb-toolbar no-print">
+                <div class="rb-tool-group">
+                  <span class="rb-tool-label">Template</span>
+                  <div id="rb-templates" class="rb-templates" role="radiogroup" aria-label="Resume template"></div>
+                </div>
+                <div class="rb-tool-group">
+                  <span class="rb-tool-label">Colour</span>
+                  <div id="rb-colors" class="rb-colors" role="radiogroup" aria-label="Accent colour"></div>
+                </div>
+                <div class="rb-actions">
+                  <button type="button" id="print-resume" class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Download PDF</button>
+                  <button type="button" id="rb-sample" class="btn btn-outline-primary btn-sm">Fill sample</button>
+                  <button type="button" id="rb-clear" class="btn btn-outline-primary btn-sm">Clear all</button>
+                </div>
+                <div class="field-hint mb-0">In the print window, choose <strong>Save as PDF</strong> Your resume is saved in this browser automatically</div>
+              </div>
+
+              <div class="rb-meter no-print" id="rb-meter" aria-live="polite"></div>
+
+              <div class="rb-paper-wrap">
+                <div id="resume-preview" class="rb-paper" aria-label="Resume preview"></div>
+              </div>
+            </div>
+          </div>
+
+          <section class="rb-matches no-print" id="job-matches-section" aria-labelledby="matches-title">
+            <div class="section-heading">
+              <h2 id="matches-title">Jobs that match your resume</h2>
+              <p>Matched using your target job title, skills and experience level Update your resume and this list changes instantly</p>
+            </div>
+            <div id="resume-job-matches"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-cta">
+          <div>
+            <h3>Apni agli job ki taiyari aaj se shuru karein</h3>
+            <p>Free account banayein, resume build karein aur apne liye sahi openings dhoondhein</p>
+          </div>
+          <div class="footer-cta-actions">
+            <a href="user/register.html" class="btn btn-light">Create free account</a>
+            <a href="jobs.html" class="btn btn-outline-light">Explore jobs</a>
+          </div>
+        </div>
+        <div class="row g-4 footer-main">
+          <div class="col-lg-3 col-md-12">
+            <a href="index.html" class="brand footer-brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+            <p class="footer-about">Jobs, internships and career tools for students, freshers and experienced professionals across India</p>
+            <div class="footer-social" aria-label="Social media">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Quick links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="jobs.html">Explore Jobs</a></li>
+              <li><a href="companies.html">Companies</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Job seekers</h5>
+            <ul>
+              <li><a href="resume.html">Resume Builder</a></li>
+              <li><a href="jobs.html?category=fresher">Fresher jobs</a></li>
+              <li><a href="subscription.html">Plans &amp; pricing</a></li>
+              <li><a href="user/register.html">Create account</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Employers</h5>
+            <ul>
+              <li><a href="contact.html">Hire talent</a></li>
+              <li><a href="user/login.html?role=admin">Employer login</a></li>
+              <li><a href="support.html">Help &amp; support</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-6">
+            <h5>Contact</h5>
+            <ul class="footer-contact">
+              <li><a href="tel:+919229832623"><i class="fa-solid fa-phone"></i><span>+91 92298 32623</span></a></li>
+              <li><a href="mailto:hello@apnajobdekho.com"><i class="fa-solid fa-envelope"></i><span>hello@apnajobdekho.com</span></a></li>
+              <li><span class="footer-static"><i class="fa-solid fa-location-dot"></i><span>Bengaluru, India</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Apna Job Dekho. All rights reserved.</span>
+          <div>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script src="resume.js"></script>
+      <script src="mobile.js"></script>
+  </body>
+</html>

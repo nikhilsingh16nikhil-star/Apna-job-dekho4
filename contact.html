@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Contact Us | Apna Job Dekho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+      <meta name="theme-color" content="#FEF6FB" />
+    <link rel="stylesheet" href="mobile.css" />
+      <link rel="stylesheet" href="enhance.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container d-flex align-items-center justify-content-between gap-3">
+        <a href="index.html" class="brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+        <nav class="main-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="jobs.html">Explore Jobs</a>
+          <a href="companies.html">Companies</a>
+          <a href="resume.html">Resume Builder</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+        <div class="header-actions d-flex align-items-center gap-2">
+          <a href="user/login.html" class="btn btn-outline-primary btn-sm">Login</a>
+          <a href="user/register.html" class="btn btn-primary btn-sm">Register</a>
+          <button type="button" class="btn btn-link d-lg-none mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+    <main class="contact-page">
+      <section class="contact-hero">
+        <div class="container">
+          <span class="eyebrow">Contact us</span>
+          <h1>Hum aapki madad ke liye yahan hain</h1>
+          <p>Job search, resume builder ya hiring se juda koi bhi sawal ho, hamari team se baat karein. Hum jald se jald jawab dene ki koshish karte hain.</p>
+        </div>
+      </section>
+
+      <section class="contact-section">
+        <div class="container">
+          <div class="row g-4 contact-info-row">
+            <div class="col-sm-6 col-lg-3">
+              <a class="contact-info-card" href="tel:+919229832623">
+                <span class="ci-icon"><i class="fa-solid fa-phone"></i></span>
+                <h4>Call us</h4>
+                <p>+91 92298 32623</p>
+                <small>Mon to Sat, 10 AM to 7 PM</small>
+              </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <a class="contact-info-card" href="mailto:hello@apnajobdekho.com">
+                <span class="ci-icon"><i class="fa-solid fa-envelope"></i></span>
+                <h4>Email us</h4>
+                <p>hello@apnajobdekho.com</p>
+                <small>Hum 1 working day mein reply karte hain</small>
+              </a>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="contact-info-card">
+                <span class="ci-icon"><i class="fa-solid fa-location-dot"></i></span>
+                <h4>Our office</h4>
+                <p>Bengaluru, India</p>
+                <small>Meeting ke liye pehle appointment lein</small>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <a class="contact-info-card" href="support.html">
+                <span class="ci-icon"><i class="fa-solid fa-headset"></i></span>
+                <h4>Help &amp; support</h4>
+                <p>Help centre dekhein</p>
+                <small>Common sawalon ke jawab turant</small>
+              </a>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-7">
+              <div class="contact-form-card">
+                <h2>Send us a message</h2>
+                <p class="subtext">Form bharein, hum aapse jald sampark karenge.</p>
+                <form id="contact-form" novalidate>
+                  <div class="auth-alert" role="alert" aria-live="polite"></div>
+                  <div class="row gx-3">
+                    <div class="col-md-6">
+                      <div class="field-group">
+                        <label for="cName">Full name</label>
+                        <input id="cName" name="fullName" class="form-control" placeholder="Aapka naam" autocomplete="name" aria-describedby="cName-error" />
+                        <div class="field-error" id="cName-error" role="alert"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="field-group">
+                        <label for="cEmail">Email</label>
+                        <input id="cEmail" name="email" type="email" class="form-control" placeholder="you@example.com" autocomplete="email" aria-describedby="cEmail-error" />
+                        <div class="field-error" id="cEmail-error" role="alert"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="field-group">
+                        <label for="cMobile">Mobile number <span class="text-muted fw-normal">(optional)</span></label>
+                        <div class="phone-input">
+                          <span class="phone-prefix">+91</span>
+                          <input id="cMobile" name="mobile" type="tel" class="form-control" placeholder="10 digit mobile number" inputmode="numeric" autocomplete="tel-national" aria-describedby="cMobile-error" />
+                        </div>
+                        <div class="field-error" id="cMobile-error" role="alert"></div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="field-group">
+                        <label for="cTopic">I am a</label>
+                        <select id="cTopic" name="topic" class="form-select">
+                          <option value="Job seeker">Job seeker</option>
+                          <option value="Employer">Employer / Recruiter</option>
+                          <option value="Other">Kuch aur</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label for="cSubject">Subject</label>
+                    <input id="cSubject" name="subject" class="form-control" placeholder="Aap kis baare mein baat karna chahte hain?" aria-describedby="cSubject-error" />
+                    <div class="field-error" id="cSubject-error" role="alert"></div>
+                  </div>
+                  <div class="field-group">
+                    <label for="cMessage">Message</label>
+                    <textarea id="cMessage" name="message" class="form-control textarea" rows="5" placeholder="Apna sawal ya zarurat likhein" maxlength="1000" aria-describedby="cMessage-error"></textarea>
+                    <div class="field-error" id="cMessage-error" role="alert"></div>
+                  </div>
+                  <button type="submit" class="btn btn-primary auth-submit"><i class="fa-solid fa-paper-plane"></i> Send message</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="contact-side">
+                <div class="contact-side-card">
+                  <h3><i class="fa-solid fa-user-graduate"></i> Job seekers</h3>
+                  <p>Account, resume builder ya job applications mein dikkat? Pehle FAQ dekhein, aksar wahin jawab mil jata hai.</p>
+                  <a href="faq.html" class="inline-link">Read FAQ <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="contact-side-card">
+                  <h3><i class="fa-solid fa-building"></i> Employers</h3>
+                  <p>Talent hire karna chahte hain? Hamari team ko apni requirement batayein, hum listing mein madad karenge.</p>
+                  <a href="mailto:hello@apnajobdekho.com?subject=Hiring%20enquiry" class="inline-link">Write for hiring <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="contact-side-card contact-hours">
+                  <h3><i class="fa-regular fa-clock"></i> Working hours</h3>
+                  <ul>
+                    <li><span>Monday to Friday</span><strong>10:00 AM to 7:00 PM</strong></li>
+                    <li><span>Saturday</span><strong>10:00 AM to 4:00 PM</strong></li>
+                    <li><span>Sunday</span><strong>Closed</strong></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-cta">
+          <div>
+            <h3>Apni agli job ki taiyari aaj se shuru karein</h3>
+            <p>Free account banayein, resume build karein aur apne liye sahi openings dhoondhein</p>
+          </div>
+          <div class="footer-cta-actions">
+            <a href="user/register.html" class="btn btn-light">Create free account</a>
+            <a href="jobs.html" class="btn btn-outline-light">Explore jobs</a>
+          </div>
+        </div>
+        <div class="row g-4 footer-main">
+          <div class="col-lg-3 col-md-12">
+            <a href="index.html" class="brand footer-brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+            <p class="footer-about">Jobs, internships and career tools for students, freshers and experienced professionals across India</p>
+            <div class="footer-social" aria-label="Social media">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Quick links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="jobs.html">Explore Jobs</a></li>
+              <li><a href="companies.html">Companies</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Job seekers</h5>
+            <ul>
+              <li><a href="resume.html">Resume Builder</a></li>
+              <li><a href="jobs.html?category=fresher">Fresher jobs</a></li>
+              <li><a href="subscription.html">Plans &amp; pricing</a></li>
+              <li><a href="user/register.html">Create account</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Employers</h5>
+            <ul>
+              <li><a href="contact.html">Hire talent</a></li>
+              <li><a href="user/login.html?role=admin">Employer login</a></li>
+              <li><a href="support.html">Help &amp; support</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-6">
+            <h5>Contact</h5>
+            <ul class="footer-contact">
+              <li><a href="tel:+919229832623"><i class="fa-solid fa-phone"></i><span>+91 92298 32623</span></a></li>
+              <li><a href="mailto:hello@apnajobdekho.com"><i class="fa-solid fa-envelope"></i><span>hello@apnajobdekho.com</span></a></li>
+              <li><span class="footer-static"><i class="fa-solid fa-location-dot"></i><span>Bengaluru, India</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Apna Job Dekho. All rights reserved.</span>
+          <div>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="app.js"></script>
+      <script src="mobile.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById('contact-form');
+        if (!form) return;
+        bindMobileInput(form.mobile);
+        form.querySelectorAll('input,textarea').forEach(function (el) { el.addEventListener('input', function () { setFieldError(el, ''); }); });
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          setFormAlert(form, '');
+          var name = form.fullName.value.trim(), email = form.email.value.trim(), mobile = form.mobile.value.trim();
+          var subject = form.subject.value.trim(), message = form.message.value.trim();
+          var ok = true;
+          ['fullName', 'email', 'mobile', 'subject', 'message'].forEach(function (k) { setFieldError(form[k], ''); });
+          if (!name) { setFieldError(form.fullName, 'Apna naam likhein'); ok = false; }
+          if (!email) { setFieldError(form.email, 'Enter your email address'); ok = false; }
+          else if (!isValidEmail(email)) { setFieldError(form.email, 'Enter a valid email address, like name@example.com'); ok = false; }
+          if (mobile && !isValidMobile(mobile)) { setFieldError(form.mobile, 'Enter a valid 10 digit mobile number'); ok = false; }
+          if (!subject) { setFieldError(form.subject, 'Subject likhein'); ok = false; }
+          if (message.length < 10) { setFieldError(form.message, 'Message thoda detail mein likhein (kam se kam 10 characters)'); ok = false; }
+          if (!ok) { var bad = form.querySelector('.is-invalid'); if (bad) bad.focus(); return; }
+          /* Demo only: the message is saved in this browser. A real site must send it to a server or email service. */
+          try {
+            var saved = JSON.parse(localStorage.getItem('apnaContactMessages') || '[]');
+            saved.push({ name: name, email: email, mobile: mobile, topic: form.topic.value, subject: subject, message: message, at: new Date().toISOString() });
+            localStorage.setItem('apnaContactMessages', JSON.stringify(saved));
+          } catch (e) {}
+          form.reset();
+          setFormAlert(form, 'Thank you! Aapka message mil gaya hai. Hum jald hi aapse sampark karenge.', 'success');
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Jobs | Apna Job Dekho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+      <meta name="theme-color" content="#FEF6FB" />
+    <link rel="stylesheet" href="mobile.css" />
+      <link rel="stylesheet" href="enhance.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container d-flex align-items-center justify-content-between gap-3">
+        <a href="index.html" class="brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+        <nav class="main-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="jobs.html">Explore Jobs</a>
+          <a href="companies.html">Companies</a>
+          <a href="resume.html">Resume Builder</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+        <div class="header-actions d-flex align-items-center gap-2">
+          <a href="user/login.html" class="btn btn-outline-primary btn-sm">Login</a>
+          <a href="user/register.html" class="btn btn-primary btn-sm">Register</a>
+          <button type="button" class="btn btn-link d-lg-none mobile-menu-toggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <h1>Explore jobs</h1>
+          <p class="mb-0">Search jobs and internships for freshers and experienced professionals</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container jobs-layout">
+          <aside class="filter-card">
+            <h3>Filters</h3>
+            <form id="job-filter-form" class="filter-list">
+              <div>
+                <label for="query">Search</label>
+                <input id="query" name="query" type="text" placeholder="Job title, skills or company" autocomplete="off" />
+              </div>
+              <div>
+                <label for="category">Fresher / Experienced</label>
+                <select id="category" name="category" class="form-select">
+                  <option value="all">All levels</option>
+                  <option value="fresher">Fresher</option>
+                  <option value="experienced">Experienced</option>
+                </select>
+              </div>
+              <div>
+                <label for="type">Job type</label>
+                <select id="type" name="type" class="form-select">
+                  <option value="all">All</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Internship">Internship</option>
+                  <option value="Remote">Remote</option>
+                </select>
+              </div>
+              <div>
+                <label for="location">Location</label>
+                <input id="location" name="location" type="text" placeholder="City or Remote" list="city-options" autocomplete="off" />
+                <datalist id="city-options">
+                  <option value="Bengaluru"></option><option value="Hyderabad"></option><option value="Pune"></option>
+                  <option value="Mumbai"></option><option value="Delhi"></option><option value="Noida"></option><option value="Chennai"></option><option value="Gurugram"></option><option value="Remote"></option>
+                </datalist>
+              </div>
+              <div>
+                <label for="experience">Experience</label>
+                <select id="experience" name="experience" class="form-select">
+                  <option value="all">Any experience</option>
+                  <option value="0-1 yrs">0-1 yrs</option>
+                  <option value="0-2 yrs">0-2 yrs</option>
+                  <option value="1-3 yrs">1-3 yrs</option>
+                  <option value="2-5 yrs">2-5 yrs</option>
+                  <option value="3-6 yrs">3-6 yrs</option>
+                </select>
+              </div>
+              <div>
+                <label for="industry">Industry</label>
+                <select id="industry" name="industry" class="form-select">
+                  <option value="all">Any industry</option>
+                  <option value="IT Services">IT Services</option>
+                  <option value="Analytics">Analytics</option>
+                  <option value="Sales">Sales</option>
+                  <option value="Telecom">Telecom</option>
+                  <option value="Design">Design</option>
+                  <option value="Operations">Operations</option>
+                  <option value="Product">Product</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="E-commerce">E-commerce</option>
+                  <option value="Fintech">Fintech</option>
+                  <option value="Banking">Banking</option>
+                  <option value="Automobile">Automobile</option>
+                </select>
+              </div>
+              <div>
+                <label for="salary">Minimum salary</label>
+                <select id="salary" name="salary" class="form-select">
+                  <option value="all">Any salary</option>
+                  <option value="5">₹5 LPA and above</option>
+                  <option value="10">₹10 LPA and above</option>
+                  <option value="15">₹15 LPA and above</option>
+                </select>
+              </div>
+              <button type="button" id="reset-filters" class="btn btn-outline-primary w-100">Reset filters</button>
+            </form>
+          </aside>
+
+          <div>
+            <div class="result-head">
+              <h3 id="jobs-count">Jobs found</h3>
+              <label class="jobs-sort" for="jobs-sort">Sort by
+                <select id="jobs-sort" class="form-select">
+                  <option value="relevance">Relevance</option>
+                  <option value="latest">Latest</option>
+                </select>
+              </label>
+            </div>
+            <div class="active-filters" id="active-filters" hidden aria-label="Active filters"></div>
+            <div class="job-grid" id="job-results"></div>
+            <div class="text-center mt-4" id="jobs-more" hidden>
+              <button type="button" class="btn btn-outline-primary">Show more jobs</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft-bg">
+        <div class="container">
+          <div class="section-heading">
+            <h2>All companies</h2>
+            <p class="text-muted">Companies added by the admin appear here</p>
+          </div>
+          <div class="quick-card table-responsive">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Industry</th>
+                  <th>Location</th>
+                  <th>Open roles</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="jobs-company-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-cta">
+          <div>
+            <h3>Apni agli job ki taiyari aaj se shuru karein</h3>
+            <p>Free account banayein, resume build karein aur apne liye sahi openings dhoondhein</p>
+          </div>
+          <div class="footer-cta-actions">
+            <a href="user/register.html" class="btn btn-light">Create free account</a>
+            <a href="jobs.html" class="btn btn-outline-light">Explore jobs</a>
+          </div>
+        </div>
+        <div class="row g-4 footer-main">
+          <div class="col-lg-3 col-md-12">
+            <a href="index.html" class="brand footer-brand" aria-label="Apna Job Dekho home"><img class="brand-logo" src="https://github.com/nikhilsingh16nikhil-star/Apna-job-dekho/blob/main/WhatsApp%20Image%202026-10-02%20at%208.06.48%20AM.jpeg?raw=true" alt="Apna Job Dekho" /></a>
+            <p class="footer-about">Jobs, internships and career tools for students, freshers and experienced professionals across India</p>
+            <div class="footer-social" aria-label="Social media">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Quick links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="jobs.html">Explore Jobs</a></li>
+              <li><a href="companies.html">Companies</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Job seekers</h5>
+            <ul>
+              <li><a href="resume.html">Resume Builder</a></li>
+              <li><a href="jobs.html?category=fresher">Fresher jobs</a></li>
+              <li><a href="subscription.html">Plans &amp; pricing</a></li>
+              <li><a href="user/register.html">Create account</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-2 col-6">
+            <h5>Employers</h5>
+            <ul>
+              <li><a href="contact.html">Hire talent</a></li>
+              <li><a href="user/login.html?role=admin">Employer login</a></li>
+              <li><a href="support.html">Help &amp; support</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-6">
+            <h5>Contact</h5>
+            <ul class="footer-contact">
+              <li><a href="tel:+919229832623"><i class="fa-solid fa-phone"></i><span>+91 92298 32623</span></a></li>
+              <li><a href="mailto:hello@apnajobdekho.com"><i class="fa-solid fa-envelope"></i><span>hello@apnajobdekho.com</span></a></li>
+              <li><span class="footer-static"><i class="fa-solid fa-location-dot"></i><span>Bengaluru, India</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Apna Job Dekho. All rights reserved.</span>
+          <div>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms &amp; Conditions</a>
+            <a href="faq.html">FAQ</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+      <script src="mobile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+/* Apna Job Dekho: resume builder, resume templates, print rules and job-match cards */
+
+/* ---------- builder layout ---------- */
+.rb-layout{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:1.5rem;align-items:start}
+.rb-form{padding:1.4rem}
+.rb-step{font-size:1.05rem;margin:1.4rem 0 .9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.rb-step:first-child{margin-top:0}
+.rb-form .form-grid{gap:0 1rem}
+.rb-small{min-height:84px}
+.rb-entry{border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem 1rem .1rem;margin-bottom:.9rem;background:#FAFBFF}
+.rb-entry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.rb-remove{border:0;background:transparent;color:var(--danger);width:2rem;height:2rem;border-radius:8px}
+.rb-remove:hover{background:#FEE2E2}
+.rb-tabs{display:none;gap:.4rem;background:var(--blue);padding:.3rem;border-radius:12px;margin-bottom:1rem}
+.rb-tabs button{flex:1;border:0;background:transparent;padding:.55rem;border-radius:9px;font-weight:600;color:var(--text-2)}
+.rb-tabs button.active{background:var(--white);color:var(--primary);box-shadow:0 1px 3px rgba(23,37,84,.12)}
+
+/* ---------- toolbar ---------- */
+.rb-preview{min-width:0}
+@media (min-width:993px){
+  .rb-preview{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:.25rem}
+}
+.rb-toolbar{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;display:grid;gap:.9rem}
+.rb-tool-label{display:block;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.4rem}
+.rb-templates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.rb-tpl{border:2px solid var(--border);background:var(--white);border-radius:12px;padding:.55rem .4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.15rem;color:var(--navy)}
+.rb-tpl:hover{border-color:#C7D2FE}
+.rb-tpl.active{border-color:var(--primary);background:var(--blue)}
+.rb-tpl-name{font-weight:700;font-size:.85rem}
+.rb-tpl small{font-size:.68rem;color:var(--muted)}
+.rb-thumb{display:block;width:46px;height:60px;border:1px solid #CBD5E1;border-radius:3px;background-color:#fff;background-repeat:no-repeat}
+.thumb-classic{background-image:linear-gradient(#94A3B8,#94A3B8),linear-gradient(var(--rs-accent),var(--rs-accent)),repeating-linear-gradient(#E2E8F0 0 2px,transparent 2px 6px);background-size:22px 3px,34px 2px,34px 30px;background-position:center 7px,center 15px,center 22px}
+.thumb-modern{background-image:linear-gradient(var(--rs-accent),var(--rs-accent)),linear-gradient(#94A3B8,#94A3B8),repeating-linear-gradient(#E2E8F0 0 2px,transparent 2px 6px);background-size:15px 100%,20px 3px,20px 34px;background-position:0 0,24px 7px,24px 16px}
+.thumb-minimal{background-image:linear-gradient(var(--rs-accent),var(--rs-accent)),linear-gradient(#94A3B8,#94A3B8),repeating-linear-gradient(#E2E8F0 0 2px,transparent 2px 6px);background-size:2px 12px,22px 3px,34px 34px;background-position:6px 6px,11px 7px,6px 22px}
+.thumb-executive{background-image:linear-gradient(var(--rs-accent),var(--rs-accent)),repeating-linear-gradient(#E2E8F0 0 2px,transparent 2px 6px);background-size:100% 16px,34px 34px;background-position:0 0,6px 22px}
+.rb-colors{display:flex;gap:.55rem;flex-wrap:wrap}
+.rb-color{width:2rem;height:2rem;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 1px var(--border)}
+.rb-color.active{box-shadow:0 0 0 2px var(--primary)}
+.rb-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.rb-actions .btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* ---------- strength meter ---------- */
+.rb-meter{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:1rem}
+.rb-meter-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--navy);margin-bottom:.45rem}
+.rb-bar{height:8px;background:#E8ECF4;border-radius:999px;overflow:hidden}
+.rb-bar span{display:block;height:100%;border-radius:999px;transition:width .25s}
+.rb-bar-low{background:var(--danger)}
+.rb-bar-mid{background:var(--warning)}
+.rb-bar-high{background:var(--success)}
+.rb-tips{margin:.7rem 0 0;padding-left:1.1rem;font-size:.84rem;color:var(--text-2)}
+.rb-tips-done{margin-top:.6rem;font-size:.84rem;color:var(--success)}
+
+/* ---------- paper ---------- */
+.rb-paper-wrap{overflow-x:auto}
+.rb-paper{position:relative;background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:0 8px 30px rgba(23,37,84,.1);padding:30px 34px;aspect-ratio:210/297;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;font-size:10pt;line-height:1.45;color:#1F2937;min-width:520px}
+.rb-paper[data-template="modern"]{padding:0;overflow:hidden}
+.rb-paper.is-sample .rs{opacity:.92}
+.rb-sample-badge{position:absolute;top:8px;right:8px;z-index:2;background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;border-radius:999px;padding:.2rem .7rem;font-size:.72rem;font-weight:600}
+
+.rs{color:#1F2937;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rs h1,.rs h2{margin:0;color:inherit;line-height:1.2}
+.rs a{color:inherit;text-decoration:none}
+.rs-text{margin:0}
+.rs-section{margin-bottom:.8rem}
+.rs-item{margin-bottom:.55rem;break-inside:avoid}
+.rs-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.rs-row strong{color:#111827}
+.rs-date{font-size:9pt;color:#6B7280;white-space:nowrap}
+.rs-sub{font-size:9.5pt;color:#4B5563}
+.rs-bullets{margin:.2rem 0 0;padding-left:1.1rem}
+.rs-bullets li{margin-bottom:.1rem}
+.rs-skills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .4rem}
+.rs-skills li{background:#F3F4F6;color:#1F2937;border-radius:4px;padding:.08rem .5rem;font-size:9pt}
+.rs-contact{display:flex;flex-wrap:wrap;gap:.15rem .9rem;font-size:9pt;margin-top:.35rem}
+.rs-contact span+span::before{content:"\2022";margin-right:.9rem;opacity:.6}
+.rs-role{margin-top:.15rem}
+
+/* Classic */
+.rs-classic{font-family:Georgia,"Times New Roman",serif}
+.rs-classic .rs-head{text-align:center;border-bottom:2px solid var(--rs-accent);padding-bottom:.6rem;margin-bottom:.85rem}
+.rs-classic h1{font-size:22pt;letter-spacing:.5px;color:#111827}
+.rs-classic .rs-role{color:var(--rs-accent);font-size:11pt;font-weight:600}
+.rs-classic .rs-contact{justify-content:center;color:#4B5563}
+.rs-classic .rs-section h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1px;color:var(--rs-accent);border-bottom:1px solid #D1D5DB;padding-bottom:.15rem;margin-bottom:.4rem}
+.rs-classic .rs-skills{display:block}
+.rs-classic .rs-skills li{display:inline;background:none;padding:0;font-size:inherit}
+.rs-classic .rs-skills li:not(:last-child)::after{content:", "}
+
+/* Modern (two columns) */
+.rs-modern{display:grid;grid-template-columns:32% minmax(0,1fr);min-height:100%}
+.rs-modern .rs-side{background:var(--rs-accent);color:#fff;padding:30px 16px}
+.rs-modern .rs-main{padding:30px 26px}
+.rs-modern .rs-side .rs-section h2{font-size:9.5pt;text-transform:uppercase;letter-spacing:1.2px;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:.2rem;margin-bottom:.45rem}
+.rs-modern .rs-side .rs-skills li{background:rgba(255,255,255,.2);color:#fff;font-size:8.5pt}
+.rs-modern .rs-side .rs-text,.rs-modern .rs-side .rs-bullets{font-size:9pt}
+.rs-modern .rs-contact-list{list-style:none;margin:0;padding:0;font-size:9pt;overflow-wrap:anywhere}
+.rs-modern .rs-contact-list li{margin-bottom:.3rem}
+.rs-modern .rs-head{margin-bottom:.9rem}
+.rs-modern h1{font-size:23pt;color:var(--rs-accent)}
+.rs-modern .rs-role{font-size:11pt;color:#4B5563}
+.rs-modern .rs-main .rs-section h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1px;color:var(--rs-accent);margin-bottom:.4rem}
+
+/* Minimal */
+.rs-minimal .rs-head{border-left:4px solid var(--rs-accent);padding-left:.85rem;margin-bottom:1.1rem}
+.rs-minimal h1{font-size:24pt;font-weight:300;letter-spacing:-.3px;color:#111827}
+.rs-minimal .rs-role{font-size:11pt;color:#6B7280}
+.rs-minimal .rs-contact{color:#6B7280}
+.rs-minimal .rs-section h2{font-size:9pt;text-transform:uppercase;letter-spacing:2px;color:#6B7280;font-weight:600;margin-bottom:.4rem}
+.rs-minimal .rs-skills li{background:none;border:1px solid #D1D5DB}
+
+/* Executive */
+.rs-executive .rs-head{background:var(--rs-accent);color:#fff;padding:1rem 1.2rem;border-radius:4px;margin-bottom:.95rem}
+.rs-executive h1{font-size:22pt}
+.rs-executive .rs-role{font-size:11pt;opacity:.92}
+.rs-executive .rs-contact{opacity:.95}
+.rs-executive .rs-section h2{font-size:10.5pt;text-transform:uppercase;letter-spacing:1px;color:var(--rs-accent);border-left:4px solid var(--rs-accent);padding-left:.5rem;margin-bottom:.45rem}
+
+/* ---------- job matches ---------- */
+.rb-matches{margin-top:3rem}
+.match-list{display:grid;gap:1rem}
+.match-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;align-items:start;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.match-title{font-size:1.05rem;margin:.1rem 0 .3rem}
+.match-skills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.match-skills span{font-size:.74rem;font-weight:600;border-radius:7px;padding:.28rem .55rem}
+.ms-have{background:#ECFDF5;color:#047857}
+.ms-miss{background:#F3F4F8;color:#64748B}
+.match-side{display:grid;gap:.6rem;justify-items:end;text-align:center}
+.match-score{border-radius:12px;padding:.5rem .8rem;min-width:96px}
+.match-score strong{display:block;font-size:1.3rem;line-height:1.1}
+.match-score span{font-size:.7rem;font-weight:600}
+.match-high{background:#ECFDF5;color:#047857}
+.match-mid{background:#FFFBEB;color:#B45309}
+.match-low{background:#F3F4F8;color:#475569}
+.match-empty{display:flex;gap:.9rem;align-items:flex-start;background:var(--blue);border-radius:var(--radius);padding:1.1rem 1.2rem;color:var(--navy)}
+.match-empty i{margin-top:.2rem;color:var(--primary)}
+#dashboard-job-matches .match-card{padding:.9rem 1rem}
+
+/* ---------- responsive ---------- */
+@media (max-width:992px){
+  .rb-tabs{display:flex}
+  .rb-layout{grid-template-columns:minmax(0,1fr)}
+  .rb-layout[data-view="edit"] .rb-preview{display:none}
+  .rb-layout[data-view="preview"] .rb-form{display:none}
+  .rb-preview{position:static}
+}
+@media (max-width:640px){
+  .rb-templates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .match-card{grid-template-columns:auto minmax(0,1fr)}
+  .match-side{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center;justify-items:stretch;text-align:left}
+}
+
+/* ---------- print: only the resume paper ---------- */
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important;margin:0;padding:0}
+  .no-print,.site-header,.site-footer,.mobile-nav,.bottom-nav,.page-banner{display:none!important}
+  .section{padding:0!important}
+  .container{max-width:none!important;width:auto!important;padding:0!important}
+  /* Print width is about 794px, so the phone rules above would hide the preview. Force it visible. */
+  .rb-layout{display:block!important}
+  .rb-layout .rb-preview{display:block!important}
+  .rb-layout .rb-form{display:none!important}
+  .rb-preview{position:static!important;max-height:none!important;overflow:visible!important;padding:0!important}
+  .rb-paper-wrap{overflow:visible!important}
+  .rb-paper{border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;aspect-ratio:auto!important;min-width:0!important;font-size:10pt!important;overflow:visible!important}
+  .rs-modern .rs-side,.rs-modern .rs-main{padding-top:0}
+  .rs-modern .rs-side{padding-top:14px;padding-bottom:14px}
+  .rs-section{break-inside:avoid-page}
+  .rs-section h2{break-after:avoid}
+}
+
+
+/* ===== Resume builder visual refresh ===== */
+.rb-tabs{
+  display:flex;max-width:520px;margin:0 auto 1.35rem;
+  background:#f4edf2;border:1px solid #eadde4;border-radius:14px;padding:.35rem;
+}
+.rb-tabs button{border-radius:10px;padding:.75rem 1rem;transition:.2s}
+.rb-tabs button.active{background:#fff;color:#694650;box-shadow:0 5px 16px rgba(105,70,80,.12)}
+.rb-layout{grid-template-columns:minmax(300px,.88fr) minmax(0,1.12fr);gap:1.65rem}
+.rb-form{
+  border:1px solid #e9e1e8;border-radius:20px;background:#fff;
+  box-shadow:0 14px 36px rgba(38,30,54,.055);padding:1.55rem;
+}
+.rb-step{
+  display:flex;align-items:center;gap:.65rem;color:#694650;
+  font-size:1.02rem;font-weight:800;margin:1.65rem 0 1rem;
+  border-bottom:1px solid #eee5ec;padding-bottom:.75rem;
+}
+.rb-step::before{
+  content:"";width:9px;height:9px;border-radius:3px;background:#916973;
+  box-shadow:0 0 0 5px #f8edf2;flex:none;
+}
+.rb-form label{font-weight:700;color:#465366;font-size:.9rem;margin-bottom:.42rem}
+.rb-form .form-control,.rb-form .form-select{
+  border:1px solid #dfe4ec;border-radius:11px;padding:.72rem .85rem;
+  background:#fcfcfe;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.rb-form .form-control:focus,.rb-form .form-select:focus{
+  background:#fff;border-color:#916973;box-shadow:0 0 0 .2rem rgba(145,105,115,.12);
+}
+.rb-form .field-hint{font-size:.78rem;color:#8290a2;margin-top:.35rem;line-height:1.5}
+.rb-entry{border:1px solid #e8e1e9;border-radius:14px;background:#fdfbfe;padding:1rem 1rem .15rem}
+.rb-entry-head{color:#694650;font-weight:750}
+.rb-entry .form-control{background:#fff}
+.rb-preview{min-width:0}
+.rb-toolbar{border:1px solid #e9e1e8;border-radius:18px;box-shadow:0 10px 26px rgba(38,30,54,.045);padding:1.1rem}
+.rb-tool-label{color:#694650;font-weight:800}
+.rb-tpl{border-radius:12px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.rb-tpl:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(38,30,54,.07)}
+.rb-tpl.active{border-color:#916973;background:#fff5f9;box-shadow:0 0 0 2px rgba(145,105,115,.08)}
+.rb-paper-wrap{padding:.25rem}
+.rb-paper{border:1px solid #e5e7eb;border-radius:5px;box-shadow:0 18px 42px rgba(38,30,54,.12)}
+.rb-toolbar .btn{border-radius:10px}
+@media(max-width:992px){
+ .rb-layout{grid-template-columns:minmax(0,1fr)}
+ .rb-preview{position:static;max-height:none;overflow:visible}
+}
+@media(max-width:767.98px){
+ .rb-tabs{display:flex;max-width:none}
+ .rb-form{padding:1rem;border-radius:16px}
+ .rb-layout{gap:1rem}
+ .rb-templates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rb-toolbar{padding:.85rem}
+ .rb-paper-wrap{overflow-x:auto}
+ .rb-paper{min-width:650px}
+}
